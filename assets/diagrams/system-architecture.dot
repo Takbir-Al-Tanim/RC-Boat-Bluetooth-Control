@@ -1,0 +1,18 @@
+digraph RCBoat {
+  graph [rankdir=TB, bgcolor="#F5F8FC", pad="0.35", nodesep="0.52", ranksep="0.42", fontname="Helvetica", labelloc=t, label=<<B>Bluetooth RC Boat — Architecture</B><BR/><FONT POINT-SIZE="12">Choose one of the two firmware and driver configurations</FONT>>, fontsize=24];
+  node [shape=box, style="rounded,filled", color="#B9CADB", fillcolor="#FFFFFF", fontname="Helvetica", fontcolor="#12283D", penwidth=1.6, margin=".22,.16", fontsize=14];
+  edge [color="#51748F", penwidth=1.8, arrowsize=.80, fontname="Helvetica", fontcolor="#334E66", fontsize=10];
+  phone [label=<<B>Mobile phone</B><BR/><FONT POINT-SIZE="11">Bluetooth controller app<BR/>F B L R S · 1–9 (advanced)</FONT>>, fillcolor="#E0ECFF", color="#A2BFF2"];
+  bt [label=<<B>Bluetooth module</B><BR/><FONT POINT-SIZE="11">UART · 9600 baud</FONT>>, fillcolor="#E0ECFF", color="#A2BFF2"];
+  arduino [label=<<B>Arduino-compatible board</B><BR/><FONT POINT-SIZE="11">Receives and decodes commands</FONT>>, fillcolor="#DBF4F0", color="#8CCEC3"];
+  esc [label=<<B>Option A · Normal</B><BR/><FONT POINT-SIZE="11">2 reversible ESCs<BR/>Servo pulse signals: D9, D10</FONT>>, fillcolor="#FFF2DB", color="#E8BF79"];
+  pwm [label=<<B>Option B · Advanced</B><BR/><FONT POINT-SIZE="11">Dual motor driver<BR/>PWM + direction pins</FONT>>, fillcolor="#FFF2DB", color="#E8BF79"];
+  motors [label=<<B>Twin propulsion</B><BR/><FONT POINT-SIZE="11">Left + right motors<BR/>Two propellers</FONT>>, fillcolor="#E6F4E3", color="#98C78D"];
+  phone -> bt;
+  bt -> arduino;
+  arduino -> esc;
+  arduino -> pwm;
+  esc -> motors;
+  pwm -> motors;
+  {rank=same; esc; pwm}
+}
